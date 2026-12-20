@@ -1,0 +1,55 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Une annonce spéciale - PlanPresta</title>
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            background: #101827;
+            color: white;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        main { width: 100%; max-width: 900px; }
+        .video {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 16px;
+        }
+        iframe {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <h1>🎅 Une annonce spéciale !</h1>
+        <p>Le Père Noël a un message pour vous...</p>
+
+        <div class="video">
+            <iframe
+                src="https://youtube.com/shorts/rL7JWhP7Baw?feature=share"
+                title="Annonce de Noël"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen>
+            </iframe>
+        </div>
+
+        <p>🎄 Toute l'équipe PlanPresta vous souhaite de joyeuses fêtes !</p>
+    </main>
+</body>
+</html>
