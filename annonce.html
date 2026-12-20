@@ -4,8 +4,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Une annonce spéciale</title>
+    <meta name="theme-color" content="#101827">
+    <title>Une annonce spéciale - PlanPresta</title>
+
     <style>
+        * {
+            box-sizing: border-box;
+        }
+
         body {
             margin: 0;
             min-height: 100vh;
@@ -15,41 +21,66 @@
             color: white;
             font-family: Arial, sans-serif;
             text-align: center;
-            padding: 20px;
-            box-sizing: border-box;
+            padding: 24px 16px;
         }
-        main { width: 100%; max-width: 900px; }
+
+        main {
+            width: 100%;
+            max-width: 600px;
+        }
+
+        h1 {
+            font-size: clamp(26px, 6vw, 38px);
+            margin-bottom: 12px;
+        }
+
+        p {
+            color: #cbd5e1;
+            line-height: 1.6;
+        }
+
         .video {
-            position: relative;
-            padding-bottom: 56.25%;
-            height: 0;
+            width: 100%;
+            max-width: 360px;
+            margin: 28px auto;
+            aspect-ratio: 9 / 16;
             overflow: hidden;
-            border-radius: 16px;
+            border-radius: 18px;
+            background: #000;
+            box-shadow: 0 15px 45px #0006;
         }
+
         iframe {
-            position: absolute;
-            inset: 0;
             width: 100%;
             height: 100%;
             border: 0;
         }
+
+        footer {
+            margin-top: 24px;
+            font-size: 14px;
+        }
     </style>
 </head>
+
 <body>
     <main>
         <h1>🎅 Une annonce spéciale !</h1>
+
         <p>Le Père Noël a un message pour vous...</p>
 
         <div class="video">
             <iframe
-                src="https://www.youtube-nocookie.com/embed/rL7JWhP7Baw"
-                title="Annonce de Noël"
+                src="https://www.youtube.com/embed/rL7JWhP7Baw"
+                title="Annonce de Noël PlanPresta"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                 allowfullscreen>
             </iframe>
         </div>
 
-        <p>🎄 Toute l'équipe vous souhaite de joyeuses fêtes !</p>
+        <footer>
+            🎄 Toute l'équipe vous souhaite de joyeuses fêtes !
+        </footer>
     </main>
 </body>
 </html>
