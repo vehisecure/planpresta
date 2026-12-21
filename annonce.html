@@ -46,7 +46,8 @@
             max-width: 400px;
         }
 
-        .video-button {
+        .video-button,
+        .back-button {
             width: 100%;
             padding: 16px 20px;
             border: 2px solid #8b5cf6;
@@ -59,14 +60,10 @@
             transition: 0.2s ease;
         }
 
-        .video-button:hover {
+        .video-button:hover,
+        .back-button:hover {
             background: #6d28d9;
             transform: translateY(-2px);
-        }
-
-        .video-button.active {
-            background: #8b5cf6;
-            border-color: #a78bfa;
         }
 
         .video {
@@ -91,9 +88,23 @@
             border: 0;
         }
 
+        .back-button {
+            display: none;
+            max-width: 360px;
+            margin: 16px auto;
+        }
+
+        .back-button.visible {
+            display: block;
+        }
+
         footer {
             margin-top: 24px;
             font-size: 14px;
+        }
+
+        .hidden {
+            display: none;
         }
     </style>
 </head>
@@ -104,18 +115,18 @@
 
         <p>Le Père Noël a un message pour vous...</p>
 
-        <div class="buttons">
+        <div class="buttons" id="buttons">
             <button
                 type="button"
                 class="video-button"
-                onclick="showVideo('secret', this)">
+                onclick="showVideo('secret')">
                 🎅 Le grand secret du Père Noël
             </button>
 
             <button
                 type="button"
                 class="video-button"
-                onclick="showVideo('annonce', this)">
+                onclick="showVideo('annonce')">
                 🎁 Annonce de ma venue
             </button>
         </div>
@@ -130,6 +141,14 @@
             </iframe>
         </div>
 
+        <button
+            type="button"
+            class="back-button"
+            id="backButton"
+            onclick="backToChoice()">
+            ↩️ Retour au choix
+        </button>
+
         <footer>
             🎄 Toute l'équipe vous souhaite de joyeuses fêtes !
         </footer>
@@ -141,22 +160,40 @@
             annonce: "rL7JWhP7Baw"
         };
 
-        function showVideo(type, button) {
+        function showVideo(type) {
+            const buttons = document.getElementById("buttons");
             const videoFrame = document.getElementById("videoFrame");
             const videoContainer = document.getElementById("videoContainer");
+            const backButton = document.getElementById("backButton");
 
+            // Masquer les deux boutons.
+            buttons.classList.add("hidden");
+
+            // Afficher la vidéo sélectionnée.
             videoFrame.src =
                 "https://www.youtube.com/embed/" +
                 videos[type] +
                 "?autoplay=1";
 
             videoContainer.classList.add("visible");
+            backButton.classList.add("visible");
+        }
 
-            document.querySelectorAll(".video-button").forEach(btn => {
-                btn.classList.remove("active");
-            });
+        function backToChoice() {
+            const buttons = document.getElementById("buttons");
+            const videoFrame = document.getElementById("videoFrame");
+            const videoContainer = document.getElementById("videoContainer");
+            const backButton = document.getElementById("backButton");
 
-            button.classList.add("active");
+            // Arrêter complètement la vidéo.
+            videoFrame.src = "";
+
+            // Masquer la vidéo et le bouton retour.
+            videoContainer.classList.remove("visible");
+            backButton.classList.remove("visible");
+
+            // Réafficher les deux choix.
+            buttons.classList.remove("hidden");
         }
     </script>
 </body>
