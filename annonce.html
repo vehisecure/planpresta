@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -39,7 +38,39 @@
             line-height: 1.6;
         }
 
+        .buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin: 28px auto;
+            max-width: 400px;
+        }
+
+        .video-button {
+            width: 100%;
+            padding: 16px 20px;
+            border: 2px solid #8b5cf6;
+            border-radius: 12px;
+            background: #1e293b;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s ease;
+        }
+
+        .video-button:hover {
+            background: #6d28d9;
+            transform: translateY(-2px);
+        }
+
+        .video-button.active {
+            background: #8b5cf6;
+            border-color: #a78bfa;
+        }
+
         .video {
+            display: none;
             width: 100%;
             max-width: 360px;
             margin: 28px auto;
@@ -48,6 +79,10 @@
             border-radius: 18px;
             background: #000;
             box-shadow: 0 15px 45px #0006;
+        }
+
+        .video.visible {
+            display: block;
         }
 
         iframe {
@@ -69,10 +104,27 @@
 
         <p>Le Père Noël a un message pour vous...</p>
 
-        <div class="video">
+        <div class="buttons">
+            <button
+                type="button"
+                class="video-button"
+                onclick="showVideo('secret', this)">
+                🎅 Le grand secret du Père Noël
+            </button>
+
+            <button
+                type="button"
+                class="video-button"
+                onclick="showVideo('annonce', this)">
+                🎁 Annonce de ma venue
+            </button>
+        </div>
+
+        <div class="video" id="videoContainer">
             <iframe
-                src="https://www.youtube.com/embed/rL7JWhP7Baw"
-                title="Annonce de Noël PlanPresta"
+                id="videoFrame"
+                src=""
+                title="Vidéo du Père Noël"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                 allowfullscreen>
             </iframe>
@@ -82,5 +134,30 @@
             🎄 Toute l'équipe vous souhaite de joyeuses fêtes !
         </footer>
     </main>
+
+    <script>
+        const videos = {
+            secret: "gLRVkgn7MPo",
+            annonce: "rL7JWhP7Baw"
+        };
+
+        function showVideo(type, button) {
+            const videoFrame = document.getElementById("videoFrame");
+            const videoContainer = document.getElementById("videoContainer");
+
+            videoFrame.src =
+                "https://www.youtube.com/embed/" +
+                videos[type] +
+                "?autoplay=1";
+
+            videoContainer.classList.add("visible");
+
+            document.querySelectorAll(".video-button").forEach(btn => {
+                btn.classList.remove("active");
+            });
+
+            button.classList.add("active");
+        }
+    </script>
 </body>
 </html>
