@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -60,10 +61,48 @@
             transition: 0.2s ease;
         }
 
-        .video-button:hover,
+        .video-button:hover:not(:disabled),
         .back-button:hover {
             background: #6d28d9;
             transform: translateY(-2px);
+        }
+
+        /* Premier bouton désactivé */
+        .video-button:disabled {
+            background: #374151;
+            border-color: #4b5563;
+            color: #9ca3af;
+            cursor: not-allowed;
+            opacity: 0.65;
+            transform: none;
+        }
+
+        /* Badge NOUVEAU scintillant */
+        .new-badge {
+            display: inline-block;
+            margin-left: 8px;
+            padding: 4px 8px;
+            border-radius: 6px;
+            background: #facc15;
+            color: #7c2d12;
+            font-size: 11px;
+            font-weight: 900;
+            vertical-align: middle;
+            animation: sparkle 1s infinite alternate;
+        }
+
+        @keyframes sparkle {
+            0% {
+                opacity: 0.45;
+                transform: scale(0.95);
+                box-shadow: 0 0 2px #facc15;
+            }
+
+            100% {
+                opacity: 1;
+                transform: scale(1.08);
+                box-shadow: 0 0 14px #facc15;
+            }
         }
 
         .video {
@@ -116,12 +155,25 @@
         <p>Le Père Noël a un message pour vous...</p>
 
         <div class="buttons" id="buttons">
+
+            <!-- PREMIER BOUTON : GRISÉ ET DÉSACTIVÉ -->
             <button
                 type="button"
                 class="video-button"
-                onclick="showVideo('secret')">
+                disabled>
                 🎅 Le grand secret du Père Noël
             </button>
+
+            <!-- DEUXIÈME BOUTON : ACTIF AVEC NOUVEAU -->
+            <button
+                type="button"
+                class="video-button"
+                onclick="showVideo('depart')">
+                🎄 Une nouvelle du village du Père Noël
+                <span class="new-badge">NOUVEAU</span>
+            </button>
+
+            <!-- TROISIÈME BOUTON : MASQUÉ POUR LE MOMENT -->
             <!--
             <button
                 type="button"
@@ -130,6 +182,7 @@
                 🎁 Annonce de ma venue
             </button>
             -->
+
         </div>
 
         <div class="video" id="videoContainer">
@@ -158,6 +211,7 @@
     <script>
         const videos = {
             secret: "gLRVkgn7MPo",
+            depart: "0nkrV0hb1Vg",
             annonce: "rL7JWhP7Baw"
         };
 
@@ -167,10 +221,10 @@
             const videoContainer = document.getElementById("videoContainer");
             const backButton = document.getElementById("backButton");
 
-            // Masquer les deux boutons.
+            if (!videos[type]) return;
+
             buttons.classList.add("hidden");
 
-            // Afficher la vidéo sélectionnée.
             videoFrame.src =
                 "https://www.youtube.com/embed/" +
                 videos[type] +
@@ -186,14 +240,11 @@
             const videoContainer = document.getElementById("videoContainer");
             const backButton = document.getElementById("backButton");
 
-            // Arrêter complètement la vidéo.
             videoFrame.src = "";
 
-            // Masquer la vidéo et le bouton retour.
             videoContainer.classList.remove("visible");
             backButton.classList.remove("visible");
 
-            // Réafficher les deux choix.
             buttons.classList.remove("hidden");
         }
     </script>
