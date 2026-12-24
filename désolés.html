@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101827">
+    <title>Une annonce spéciale - PlanPresta</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            padding: 25px 15px;
+            background: #101827;
+            color: #ffffff;
+            font-family: Arial, sans-serif;
+            text-align: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            margin: 15px 0;
+            font-size: 25px;
+        }
+
+        .subtitle {
+            margin-bottom: 25px;
+            color: #cbd5e1;
+            font-size: 15px;
+            line-height: 1.5;
+        }
+
+        .buttons {
+            display: grid;
+            gap: 14px;
+            width: 100%;
+        }
+
+        .video-button,
+        .back-button {
+            display: block;
+            width: 100%;
+            padding: 16px 20px;
+            border: 2px solid #8b5cf6;
+            border-radius: 12px;
+            background: #1e293b;
+            color: #ffffff;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.2s;
+        }
+
+        .video-button:hover:not(:disabled),
+        .back-button:hover {
+            background: #6d28d9;
+            transform: translateY(-2px);
+        }
+
+        .video-button:disabled {
+            background: #374151;
+            border-color: #4b5563;
+            color: #9ca3af;
+            opacity: 0.65;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .new-badge {
+            display: inline-block;
+            margin-left: 8px;
+            padding: 4px 8px;
+            border-radius: 6px;
+            background: #facc15;
+            color: #7c2d12;
+            font-size: 11px;
+            font-weight: bold;
+            vertical-align: middle;
+            animation: sparkle 0.8s ease-in-out infinite alternate;
+        }
+
+        @keyframes sparkle {
+            0% {
+                opacity: 0.45;
+                transform: scale(0.95);
+                box-shadow: 0 0 2px #facc15;
+            }
+
+            100% {
+                opacity: 1;
+                transform: scale(1.08);
+                box-shadow: 0 0 14px #facc15;
+            }
+        }
+
+        #video-container {
+            display: none;
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        .video-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 360px;
+            aspect-ratio: 9 / 16;
+            margin: 0 auto;
+            overflow: hidden;
+            border-radius: 14px;
+            background: #000000;
+        }
+
+        .video-wrapper iframe {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        .back-button {
+            display: none;
+            margin-top: 20px;
+        }
+
+        footer {
+            margin-top: 35px;
+            color: #cbd5e1;
+            font-size: 13px;
+        }
+
+        .hidden-button {
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="container">
+
+        <h1>🎄 Une annonce spéciale 🎅</h1>
+
+        <p class="subtitle">
+            Le Père Noël a encore quelques petits secrets à vous dévoiler...
+        </p>
+
+        <div class="buttons" id="buttons">
+
+            <!-- PREMIER BOUTON : DESACTIVE -->
+            <button
+                class="video-button"
+                type="button"
+                disabled
+            >
+                🎅 Le grand secret du Père Noël
+            </button>
+
+            <!-- DEUXIEME BOUTON : DESACTIVE -->
+            <button
+                class="video-button"
+                type="button"
+                disabled
+            >
+                🎄 Une nouvelle du village du Père Noël
+            </button>
+
+            <!-- TROISIEME BOUTON : NOUVEAU -->
+            <button
+                class="video-button"
+                type="button"
+                disabled
+            >
+                🎅 Le dernier message secret du Père Noël
+            </button>
+
+            <!-- QUATRIEME BOUTON : CONSERVE MAIS MASQUE -->
+            <button
+                class="video-button"
+                type="button"
+                disabled
+            >
+                🎁 Message important et urgent pour les enfants !
+                <span class="new-badge">NOUVEAU</span>
+            </button>
+
+            <!-- CINQUIEME BOUTON : PRANK, MASQUE POUR LE MOMENT -->
+            <button
+                class="video-button"
+                type="button"
+                onclick="showVideo('prank')"
+            >
+                nous sommes désolés
+                <span class="new-badge">Nouveau</span>
+            </button>
+
+        </div>
+
+        <!-- LECTEUR VIDEO -->
+        <div id="video-container">
+
+            <div class="video-wrapper">
+                <iframe
+                    id="video-frame"
+                    src=""
+                    title="Vidéo du Père Noël"
+                    allow="autoplay; encrypted-media; picture-in-picture"
+                    allowfullscreen
+                ></iframe>
+            </div>
+
+        </div>
+
+        <!-- BOUTON RETOUR -->
+        <button
+            class="back-button"
+            id="back-button"
+            type="button"
+            onclick="backToChoice()"
+        >
+            ← Retour aux messages
+        </button>
+
+        <footer>
+            🎄 Toute l'équipe vous souhaite de joyeuses fêtes !
+        </footer>
+
+    </main>
+
+    <script>
+        const videos = {
+            secret: "gLRVkgn7MPo",
+            depart: "0nkrV0hb1Vg",
+            dernierMessage: "uqIGk3TtaeY",
+            annonce: "rL7JWhP7Baw",
+            prank: "y9-BcIJ8CPI"
+        };
+
+        function showVideo(type) {
+            if (!videos[type]) {
+                return;
+            }
+
+            document.getElementById("buttons").style.display = "none";
+
+            const videoContainer =
+                document.getElementById("video-container");
+
+            const videoFrame =
+                document.getElementById("video-frame");
+
+            const backButton =
+                document.getElementById("back-button");
+
+            videoFrame.src =
+                "https://www.youtube.com/embed/" +
+                videos[type] +
+                "?autoplay=1";
+
+            videoContainer.style.display = "block";
+            backButton.style.display = "block";
+        }
+
+        function backToChoice() {
+            const videoFrame =
+                document.getElementById("video-frame");
+
+            videoFrame.src = "";
+
+            document.getElementById("video-container").style.display =
+                "none";
+
+            document.getElementById("back-button").style.display =
+                "none";
+
+            document.getElementById("buttons").style.display =
+                "grid";
+        }
+    </script>
+
+</body>
+</html>
